@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -6,6 +7,7 @@
   <meta name="description" content="Juniper & Bean Cafe - coffee, brunch and freshly baked treats.">
   <title>Menu | Juniper & Bean</title>
   <style>
+    /* ---------- Theme ---------- */
     :root {
       --cream: #f7f1e7;
       --ink: #29251f;
@@ -15,6 +17,7 @@
       --white: #fffdf8;
     }
 
+    /* ---------- Base ---------- */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -37,6 +40,15 @@
       text-decoration: none;
     }
 
+    main {
+      min-height: 65vh;
+    }
+
+    section {
+      padding: 75px 7%;
+    }
+
+    /* ---------- Top bar, header, footer ---------- */
     .topbar {
       background: var(--ink);
       color: var(--cream);
@@ -75,14 +87,16 @@
       color: var(--orange);
     }
 
-    main {
-      min-height: 65vh;
+    footer {
+      background: var(--ink);
+      color: var(--cream);
+      text-align: center;
+      padding: 28px 15px;
+      font: 12px Arial, sans-serif;
+      letter-spacing: 1px;
     }
 
-    section {
-      padding: 75px 7%;
-    }
-
+    /* ---------- Type ---------- */
     .eyebrow {
       color: var(--coffee);
       text-transform: uppercase;
@@ -122,30 +136,10 @@
       letter-spacing: 1px;
     }
 
-    footer {
-      background: var(--ink);
-      color: var(--cream);
+    /* ---------- Menu page ---------- */
+    .menu-intro {
       text-align: center;
-      padding: 28px 15px;
-      font: 12px Arial, sans-serif;
-      letter-spacing: 1px;
-    }
-
-    @media (max-width: 760px) {
-      header {
-        flex-direction: column;
-        gap: 14px;
-      }
-
-      nav {
-        gap: 14px;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      section {
-        padding: 55px 7%;
-      }
+      margin-bottom: 42px;
     }
 
     .filter-bar {
@@ -183,6 +177,60 @@
       outline: 2px solid var(--orange);
       outline-offset: 2px;
     }
+
+    .menu-heading {
+      margin: 0 0 16px;
+    }
+
+    .menu-group + .menu-group .menu-heading {
+      margin-top: 52px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    /* Each card takes its dish photo from the --photo variable set in the HTML. */
+    .card {
+      background-image:
+        linear-gradient(180deg, rgba(255, 253, 248, 0.96) 0%, rgba(255, 253, 248, 0.82) 44%, rgba(255, 253, 248, 0.22) 100%),
+        var(--photo);
+      background-position: 0 0, center;
+      background-size: auto, cover;
+      background-repeat: repeat, no-repeat;
+      padding: 28px;
+      border: 1px solid #e9dfd2;
+    }
+
+    .card h2 {
+      font-size: 25px;
+    }
+
+    .card .price {
+      display: block;
+      color: var(--coffee);
+      margin-top: 18px;
+    }
+
+    /* ---------- Small screens ---------- */
+    @media (max-width: 760px) {
+      header {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      nav {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      section {
+        padding: 55px 7%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -192,7 +240,7 @@
     <a class="logo" href="index.html">juniper <span>&</span> bean.</a>
     <nav>
       <a href="index.html">HOME</a>
-      <a href="menu.html">MENU</a>
+      <a href="menu.html" aria-current="page">MENU</a>
       <a href="story.html">OUR STORY</a>
       <a href="visit.html">VISIT</a>
     </nav>
@@ -200,7 +248,7 @@
 
   <main>
     <section>
-      <div style="text-align:center;margin-bottom:42px">
+      <div class="menu-intro">
         <div class="eyebrow">Made with care</div>
         <h1>House <em>favourites.</em></h1>
         <p>Freshly prepared treats and comforting cups, made for your everyday pause.</p>
@@ -213,184 +261,177 @@
         <button class="filter-btn" type="button" data-filter="sweets" aria-pressed="false">Sweets</button>
       </div>
 
-      <div data-group="beverages">
-      <h2 class="eyebrow" style="margin:0 0 16px">Beverages</h2>
+      <div class="menu-group" data-group="beverages">
+        <h2 class="eyebrow menu-heading">Beverages</h2>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px">
+        <div class="card-grid">
+          <article class="card" style="--photo: url('images/velvet-latte.jpg')">
+            <h2>Velvet Latte</h2>
+            <p>Rich espresso, silky steamed milk and a soft layer of foam.</p>
+            <b class="price">₹180</b>
+          </article>
 
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/velvet-latte.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Velvet Latte</h2>
-          <p>Rich espresso, silky steamed milk and a soft layer of foam.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹180</b>
-        </article>
+          <article class="card" style="--photo: url('images/flat-white.jpg')">
+            <h2>Flat White</h2>
+            <p>Double ristretto with velvety microfoam — our house standard.</p>
+            <b class="price">₹160</b>
+          </article>
 
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/flat-white.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Flat White</h2>
-          <p>Double ristretto with velvety microfoam — our house standard.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹160</b>
-        </article>
+          <article class="card" style="--photo: url('images/cold-brew.jpg')">
+            <h2>Cold Brew</h2>
+            <p>Steeped for 18 hours and served over black or with cold milk.</p>
+            <b class="price">₹190</b>
+          </article>
 
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/cold-brew.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Cold Brew</h2>
-          <p>Steeped for 18 hours and served over black or with cold milk.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹190</b>
-        </article>
+          <article class="card" style="--photo: url('images/iced-matcha.jpg')">
+            <h2>Iced Matcha</h2>
+            <p>Ceremonial-grade matcha whisked to order over clear ice.</p>
+            <b class="price">₹210</b>
+          </article>
 
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/iced-matcha.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Iced Matcha</h2>
-          <p>Ceremonial-grade matcha whisked to order over clear ice.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹210</b>
-        </article>
+          <article class="card" style="--photo: url('images/filter-kaapi.jpg')">
+            <h2>Filter Kaapi</h2>
+            <p>Chicory blend brewed in a steel dabara.</p>
+            <b class="price">₹120</b>
+          </article>
 
+          <article class="card" style="--photo: url('images/cold-coffee-frappe.jpg')">
+            <h2>Cold Coffee Frappe</h2>
+            <p>Blended with ice cream and a shot of espresso.</p>
+            <b class="price">₹200</b>
+          </article>
 
+          <article class="card" style="--photo: url('images/fresh-lime-soda.jpg')">
+            <h2>Fresh Lime Soda</h2>
+            <p>Sweet or salted, with a pinch of chaat masala.</p>
+            <b class="price">₹110</b>
+          </article>
 
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/filter-kaapi.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Filter Kaapi</h2>
-          <p>Chicory blend brewed in a steel dabara.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹120</b>
-        </article>
-
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/cold-coffee-frappe.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Cold Coffee Frappe</h2>
-          <p>Blended with ice cream and a shot of espresso.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹200</b>
-        </article>
-
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/fresh-lime-soda.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Fresh Lime Soda</h2>
-          <p>Sweet or salted, with a pinch of chaat masala.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹110</b>
-        </article>
-
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/orange-cold-pressed-juice.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Orange Cold-Pressed Juice</h2>
-          <p>Pressed each morning, nothing added.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹160</b>
-        </article>
-      </div>
+          <article class="card" style="--photo: url('images/orange-cold-pressed-juice.jpg')">
+            <h2>Orange Cold-Pressed Juice</h2>
+            <p>Pressed each morning, nothing added.</p>
+            <b class="price">₹160</b>
+          </article>
+        </div>
       </div>
 
-      <div data-group="snacks">
-      <h2 class="eyebrow" style="margin:52px 0 16px">Snacks</h2>
+      <div class="menu-group" data-group="snacks">
+        <h2 class="eyebrow menu-heading">Snacks</h2>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px">
+        <div class="card-grid">
+          <article class="card" style="--photo: url('images/butter-croissant.jpg')">
+            <h2>Butter Croissant</h2>
+            <p>Golden, flaky layers baked fresh for a lovely start.</p>
+            <b class="price">₹140</b>
+          </article>
 
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/butter-croissant.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Butter Croissant</h2>
-          <p>Golden, flaky layers baked fresh for a lovely start.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹140</b>
-        </article>
+          <article class="card" style="--photo: url('images/avocado-toast.jpg')">
+            <h2>Avocado Toast</h2>
+            <p>Smashed avocado, chilli oil and lime on toasted sourdough.</p>
+            <b class="price">₹260</b>
+          </article>
 
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/avocado-toast.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Avocado Toast</h2>
-          <p>Smashed avocado, chilli oil and lime on toasted sourdough.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹260</b>
-        </article>
+          <article class="card" style="--photo: url('images/masala-omelette-bun.jpg')">
+            <h2>Masala Omelette Bun</h2>
+            <p>Two eggs, green chilli and a buttered bun, made to order.</p>
+            <b class="price">₹170</b>
+          </article>
 
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/masala-omelette-bun.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Masala Omelette Bun</h2>
-          <p>Two eggs, green chilli and a buttered bun, made to order.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹170</b>
-        </article>
+          <article class="card" style="--photo: url('images/paneer-bhurji-toast.jpg')">
+            <h2>Paneer Bhurji Toast</h2>
+            <p>Spiced paneer on toasted sourdough with fresh coriander.</p>
+            <b class="price">₹250</b>
+          </article>
 
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/paneer-bhurji-toast.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Paneer Bhurji Toast</h2>
-          <p>Spiced paneer on toasted sourdough with fresh coriander.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹250</b>
-        </article>
+          <article class="card" style="--photo: url('images/cheese-chilli-toast.jpg')">
+            <h2>Cheese Chilli Toast</h2>
+            <p>Melted cheddar, green chilli and herbs on thick toast.</p>
+            <b class="price">₹190</b>
+          </article>
 
+          <article class="card" style="--photo: url('images/veg-club-sandwich.jpg')">
+            <h2>Veg Club Sandwich</h2>
+            <p>Three layers of grilled vegetables, cheese and mint chutney.</p>
+            <b class="price">₹240</b>
+          </article>
 
+          <article class="card" style="--photo: url('images/masala-fries.jpg')">
+            <h2>Masala Fries</h2>
+            <p>Crisp fries tossed in chilli, lime and coriander.</p>
+            <b class="price">₹150</b>
+          </article>
 
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/cheese-chilli-toast.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Cheese Chilli Toast</h2>
-          <p>Melted cheddar, green chilli and herbs on thick toast.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹190</b>
-        </article>
-
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/veg-club-sandwich.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Veg Club Sandwich</h2>
-          <p>Three layers of grilled vegetables, cheese and mint chutney.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹240</b>
-        </article>
-
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/masala-fries.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Masala Fries</h2>
-          <p>Crisp fries tossed in chilli, lime and coriander.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹150</b>
-        </article>
-
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/chicken-keema-pav.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Chicken Keema Pav</h2>
-          <p>Slow-cooked mince and soft ladi pav.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹260</b>
-        </article>
-      </div>
+          <article class="card" style="--photo: url('images/chicken-keema-pav.jpg')">
+            <h2>Chicken Keema Pav</h2>
+            <p>Slow-cooked mince and soft ladi pav.</p>
+            <b class="price">₹260</b>
+          </article>
+        </div>
       </div>
 
-      <div data-group="sweets">
-      <h2 class="eyebrow" style="margin:52px 0 16px">Sweets</h2>
+      <div class="menu-group" data-group="sweets">
+        <h2 class="eyebrow menu-heading">Sweets</h2>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px">
+        <div class="card-grid">
+          <article class="card" style="--photo: url('images/cloud-cake.jpg')">
+            <h2>Cloud Cake</h2>
+            <p>Light vanilla sponge with a little seasonal sweetness.</p>
+            <b class="price">₹220</b>
+          </article>
 
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/cloud-cake.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Cloud Cake</h2>
-          <p>Light vanilla sponge with a little seasonal sweetness.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹220</b>
-        </article>
+          <article class="card" style="--photo: url('images/chocolate-brownie.jpg')">
+            <h2>Chocolate Brownie</h2>
+            <p>Dense, fudgy and served warm with a dusting of cocoa.</p>
+            <b class="price">₹150</b>
+          </article>
 
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/chocolate-brownie.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Chocolate Brownie</h2>
-          <p>Dense, fudgy and served warm with a dusting of cocoa.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹150</b>
-        </article>
+          <article class="card" style="--photo: url('images/banana-bread.jpg')">
+            <h2>Banana Bread</h2>
+            <p>Moist, toasted and served with a spoon of soft butter.</p>
+            <b class="price">₹150</b>
+          </article>
 
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/banana-bread.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Banana Bread</h2>
-          <p>Moist, toasted and served with a spoon of soft butter.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹150</b>
-        </article>
+          <article class="card" style="--photo: url('images/caramel-custard.jpg')">
+            <h2>Caramel Custard</h2>
+            <p>Silky baked custard under a dark caramel top.</p>
+            <b class="price">₹190</b>
+          </article>
 
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/caramel-custard.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Caramel Custard</h2>
-          <p>Silky baked custard under a dark caramel top.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹190</b>
-        </article>
+          <article class="card" style="--photo: url('images/blueberry-cheesecake.jpg')">
+            <h2>Blueberry Cheesecake</h2>
+            <p>Baked cheesecake with a fresh blueberry topping.</p>
+            <b class="price">₹250</b>
+          </article>
 
+          <article class="card" style="--photo: url('images/choco-chip-cookie.jpg')">
+            <h2>Choco Chip Cookie</h2>
+            <p>Soft centre, crisp edges, served warm.</p>
+            <b class="price">₹90</b>
+          </article>
 
+          <article class="card" style="--photo: url('images/affogato.jpg')">
+            <h2>Affogato</h2>
+            <p>Vanilla ice cream drowned in a double espresso.</p>
+            <b class="price">₹210</b>
+          </article>
 
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/blueberry-cheesecake.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Blueberry Cheesecake</h2>
-          <p>Baked cheesecake with a fresh blueberry topping.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹250</b>
-        </article>
-
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/choco-chip-cookie.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Choco Chip Cookie</h2>
-          <p>Soft centre, crisp edges, served warm.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹90</b>
-        </article>
-
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/affogato.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Affogato</h2>
-          <p>Vanilla ice cream drowned in a double espresso.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹210</b>
-        </article>
-
-        <article style="background:linear-gradient(180deg,rgba(255,253,248,.96) 0%,rgba(255,253,248,.82) 44%,rgba(255,253,248,.22) 100%),url('images/mango-kulfi.jpg') center/cover no-repeat;padding:28px;border:1px solid #e9dfd2">
-          <h2 style="font-size:25px">Mango Kulfi</h2>
-          <p>Slow-cooked milk kulfi with alphonso mango.</p>
-          <b style="display:block;color:var(--coffee);margin-top:18px">₹130</b>
-        </article>
-      </div>
+          <article class="card" style="--photo: url('images/mango-kulfi.jpg')">
+            <h2>Mango Kulfi</h2>
+            <p>Slow-cooked milk kulfi with alphonso mango.</p>
+            <b class="price">₹130</b>
+          </article>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>JUNIPER & BEAN · COFFEE, COMPANY & COMFORT · © 2026</footer>
+
   <script>
+    // Show one menu section at a time.
     (function () {
       var buttons = document.querySelectorAll('.filter-btn');
-      var groups = document.querySelectorAll('[data-group]');
+      var groups = document.querySelectorAll('.menu-group');
 
       buttons.forEach(function (button) {
         button.addEventListener('click', function () {
@@ -412,3 +453,4 @@
   </script>
 </body>
 </html>
+
