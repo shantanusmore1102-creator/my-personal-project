@@ -6,6 +6,7 @@
   <meta name="description" content="Juniper & Bean Cafe - coffee, brunch and freshly baked treats.">
   <title>Home | Juniper & Bean</title>
   <style>
+    /* ---------- Theme ---------- */
     :root {
       --cream: #f7f1e7;
       --ink: #29251f;
@@ -15,6 +16,7 @@
       --white: #fffdf8;
     }
 
+    /* ---------- Base ---------- */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -37,6 +39,15 @@
       text-decoration: none;
     }
 
+    main {
+      min-height: 65vh;
+    }
+
+    section {
+      padding: 75px 7%;
+    }
+
+    /* ---------- Top bar, header, footer ---------- */
     .topbar {
       background: var(--ink);
       color: var(--cream);
@@ -75,14 +86,16 @@
       color: var(--orange);
     }
 
-    main {
-      min-height: 65vh;
+    footer {
+      background: var(--ink);
+      color: var(--cream);
+      text-align: center;
+      padding: 28px 15px;
+      font: 12px Arial, sans-serif;
+      letter-spacing: 1px;
     }
 
-    section {
-      padding: 75px 7%;
-    }
-
+    /* ---------- Type ---------- */
     .eyebrow {
       color: var(--coffee);
       text-transform: uppercase;
@@ -122,15 +135,39 @@
       letter-spacing: 1px;
     }
 
-    footer {
-      background: var(--ink);
-      color: var(--cream);
-      text-align: center;
-      padding: 28px 15px;
-      font: 12px Arial, sans-serif;
-      letter-spacing: 1px;
+    /* ---------- Home page ---------- */
+    .hero {
+      min-height: 570px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 40px;
+      background: radial-gradient(circle at 80% 25%, #e8d8c4, transparent 35%), var(--cream);
     }
 
+    .hero p {
+      max-width: 440px;
+      font-size: 17px;
+    }
+
+    /* The coffee cup is drawn with gradients - no image file needed. */
+    .hero-art {
+      min-height: 390px;
+      border-radius: 48% 48% 5px 5px;
+      background: linear-gradient(145deg, #c4a184, #e6c9a8 55%, #8b644b);
+      display: grid;
+      place-items: center;
+      box-shadow: 18px 18px 0 #e8ddce;
+    }
+
+    .hero-cup {
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f4e9d8 0 15%, #8b5c3f 16% 22%, #f7eee2 23% 58%, #6b4734 59% 63%, #d8bda1 64%);
+    }
+
+    /* ---------- Small screens ---------- */
     @media (max-width: 760px) {
       header {
         flex-direction: column;
@@ -155,7 +192,7 @@
   <header>
     <a class="logo" href="index.html">juniper <span>&</span> bean.</a>
     <nav>
-      <a href="index.html">HOME</a>
+      <a href="index.html" aria-current="page">HOME</a>
       <a href="menu.html">MENU</a>
       <a href="story.html">OUR STORY</a>
       <a href="visit.html">VISIT</a>
@@ -163,15 +200,16 @@
   </header>
 
   <main>
-    <section style="min-height:570px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;background:radial-gradient(circle at 80% 25%,#e8d8c4,transparent 35%),var(--cream)">
+    <section class="hero">
       <div>
         <div class="eyebrow">Your neighbourhood coffee corner</div>
         <h1>Good days<br>start with<br><em>good coffee.</em></h1>
-        <p style="max-width:440px;font-size:17px">A little pause in your busy day. Come in for carefully brewed coffee, warm pastries and conversations that linger.</p>
+        <p>A little pause in your busy day. Come in for carefully brewed coffee, warm pastries and conversations that linger.</p>
         <a class="button" href="menu.html">EXPLORE OUR MENU</a>
       </div>
-      <div role="img" aria-label="Coffee cup illustration" style="min-height:390px;border-radius:48% 48% 5px 5px;background:linear-gradient(145deg,#c4a184,#e6c9a8 55%,#8b644b);display:grid;place-items:center;box-shadow:18px 18px 0 #e8ddce">
-        <div style="width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,#f4e9d8 0 15%,#8b5c3f 16% 22%,#f7eee2 23% 58%,#6b4734 59% 63%,#d8bda1 64%)"></div>
+
+      <div class="hero-art" role="img" aria-label="Coffee cup illustration">
+        <div class="hero-cup"></div>
       </div>
     </section>
   </main>
@@ -179,3 +217,4 @@
   <footer>JUNIPER & BEAN · COFFEE, COMPANY & COMFORT · © 2026</footer>
 </body>
 </html>
+
